@@ -1,0 +1,34 @@
+{
+  "images": 1000,
+  "images_and_inputs": 2000,
+  "phash_pairs": 1998000,
+  "within_source": 1068000,
+  "cross_source": 930000,
+  "lsh_pairs": 1894,
+  "geometric_checks": 2440,
+  "geometric_positive": 0,
+  "geometric_cross_source": 0,
+  "phash_le_8": 546,
+  "exact_clusters": 0,
+  "sources": {
+    "CiF": 700,
+    "METU": 150,
+    "Concrete400": 150
+  },
+  "pair_breakdown": {
+    "unique_final_image_pairs": 499500,
+    "unique_source_frame_pairs": 499500,
+    "final_image_to_final_image": 499500,
+    "source_representation_to_source_representation": 499500,
+    "final_image_to_other_frame_representation": 999000,
+    "same_frame_final_to_source_excluded": 1000,
+    "pairs_across_proposed_splits": 930000,
+    "input_representation_note": "Для части CiF исходное представление — опубликованный тайл, не полный кадр."
+  },
+  "manifest_sha256": "b542697b1c5903b79f7b7050bf49b901aea065f3a5d62e41d475679b66d87dfc",
+  "padding_review": {
+    "recomputed_representation_pairs": 546,
+    "unique_inputs_or_crops_recomputed": 50,
+    "still_at_or_below_hamming_threshold": 0
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "run_id": "20261214T155056Z-02714623ec0e4e90b1fe08e031c1b201",
+  "started_at": "2026-12-14T15:50:56+00:00",
+  "finished_at": "2026-12-14T15:51:49+00:00",
+  "status": "completed",
+  "reason": "Выполнено заданное число эпох.",
+  "duration_seconds": 52.32799999997951,
+  "config": {
+    "architectural_name": "MobileNetV3 Small",
+    "purpose": "training",
+    "class_to_index": {
+      "no_crack": 0,
+      "crack": 1
+    },
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "settings": {
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 5,
+      "seed": 42,
+      "device": "cpu",
+      "transfer_mode": "frozen_features",
+      "augment": true,
+      "num_workers": 0,
+      "early_stopping": true,
+      "patience": 3,
+      "min_delta": 0.0001
+    },
+    "optimizer": "Adam",
+    "loss": "CrossEntropyLoss",
+    "versions": {
+      "python": "3.12.4",
+      "pytorch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "pillow": "13.0.0",
+      "cuda": null
+    },
+    "preprocessing": {
+      "algorithm_version": 1,
+      "image_size": 224,
+      "min_side": 128,
+      "mode": "RGB",
+      "format": "PNG",
+      "resize": "LANCZOS",
+      "padding": [
+        128,
+        128,
+        128
+      ]
+    },
+    "dataset": {
+      "id": "9653cd70a9ba52864df973249893b861e3295d236f865a5ff1f2c5b1615033ca",
+      "assignment_fingerprint": "c3a345e9e5230e932d2e01291caee760770af4e495847615046737eff17a1b1b",
+      "split_settings_fingerprint": "e7a8b1c58d424c0ea6f115e30b420bd53c6225404b93a9f718ee42f9b5038ab0",
+      "split_report": "reports/split/20261214T150816Z-0e6f1b4ab07b43be8f1e0f6c91ad7f1d",
+      "split_mode": "fixed_sources",
+      "counts": {
+        "train": 700,
+        "validation": 150
+      },
+      "metadata_sha256": {
+        "data/metadata/dataset.csv": "8639a456e12cbcf55ec944b65142f20118af3426d77b82821fc03cabdb688ca9",
+        "data/metadata/preprocessing.csv": "7334a0e738a284e6c54082efc50e60514dcb6cf12ffcdfbf1fbd175c7aa99f78",
+        "data/metadata/split_state.json": "71388a229d2ae50ceee847289ce3834cb5702da5fa597ae6834a470b261d032a",
+        "data/metadata/split_visual_audit.json": "bcc330300b23c45888e14c84b921bb357d20b3a478f5f2d433f0715e99dfdc08"
+      }
+    },
+    "pretrained": {
+      "weights": "MobileNet_V3_Small_Weights.DEFAULT",
+      "source": "https://download.pytorch.org/models/mobilenet_v3_small-047dcff4.pth",
+      "filename": "mobilenet_v3_small-047dcff4.pth",
+      "sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f"
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "learning_rate": 0.001,
+      "train_images": 700,
+      "train_loss": 0.3424860305445535,
+      "train_accuracy": 0.8314285714285714,
+      "train_precision": 0.8473053892215568,
+      "train_recall": 0.8085714285714286,
+      "train_f1": 0.827485380116959,
+      "validation_images": 150,
+      "validation_loss": 0.22720773379007975,
+      "validation_accuracy": 0.94,
+      "validation_precision": 0.8928571428571429,
+      "validation_recall": 1.0,
+      "validation_f1": 0.9433962264150944,
+      "duration_seconds": 4.6560000001918525
+    },
+    {
+      "epoch": 2,
+      "learning_rate": 0.001,
+      "train_images": 700,
+      "train_loss": 0.2367372237784522,
+      "train_accuracy": 0.9,
+      "train_precision": 0.9166666666666666,
+      "train_recall": 0.88,
+      "train_f1": 0.8979591836734694,
+      "validation_images": 150,
+      "validation_loss": 0.22619930326938628,
+      "validation_accuracy": 0.9,
+      "validation_precision": 0.8333333333333334,
+      "validation_recall": 1.0,
+      "validation_f1": 0.9090909090909091,
+      "duration_seconds": 5.827999999979511
+    },
+    {
+      "epoch": 3,
+      "learning_rate": 0.001,
+      "train_images": 700,
+      "train_loss": 0.18353896892496518,
+      "train_accuracy": 0.9257142857142857,
+      "train_precision": 0.9515151515151515,
+      "train_recall": 0.8971428571428571,
+      "train_f1": 0.9235294117647059,
+      "validation_images": 150,
+      "validation_loss": 0.07134882907072702,
+      "validation_accuracy": 0.9866666666666667,
+      "validation_precision": 0.974025974025974,
+      "validation_recall": 1.0,
+      "validation_f1": 0.9868421052631579,
+      "duration_seconds": 5.375
+    },
+    {
+      "epoch": 4,
+      "learning_rate": 0.001,
+      "train_images": 700,
+      "train_loss": 0.1688258705820356,
+      "train_accuracy": 0.9385714285714286,
+      "train_precision": 0.9554896142433235,
+      "train_recall": 0.92,
+      "train_f1": 0.9374090247452693,
+      "validation_images": 150,
+      "validation_loss": 0.12399912635485331,
+      "validation_accuracy": 0.96,
+      "validation_precision": 0.9259259259259259,
+      "validation_recall": 1.0,
+      "validation_f1": 0.9615384615384616,
+      "duration_seconds": 5.797000000020489
+    },
+    {
+      "epoch": 5,
+      "learning_rate": 0.001,
+      "train_images": 700,
+      "train_loss": 0.12178840163562979,
+      "train_accuracy": 0.9542857142857143,
+      "train_precision": 0.9649122807017544,
+      "train_recall": 0.9428571428571428,
+      "train_f1": 0.953757225433526,
+      "validation_images": 150,
+      "validation_loss": 0.02308030183116595,
+      "validation_accuracy": 1.0,
+      "validation_precision": 1.0,
+      "validation_recall": 1.0,
+      "validation_f1": 1.0,
+      "duration_seconds": 5.827999999979511
+    }
+  ],
+  "best": {
+    "epoch": 5,
+    "validation_loss": 0.02308030183116595,
+    "weights": "models/runs/20261214T155056Z-02714623ec0e4e90b1fe08e031c1b201/epoch-0005/best_model.pth",
+    "weights_sha256": "360f238e2aa8c039a9f0ae125f2ba92deda220646735700990c92a8c6aa8990d",
+    "metadata": "models/runs/20261214T155056Z-02714623ec0e4e90b1fe08e031c1b201/epoch-0005/model_metadata.json",
+    "metrics": {
+      "epoch": 5,
+      "learning_rate": 0.001,
+      "train_images": 700,
+      "train_loss": 0.12178840163562979,
+      "train_accuracy": 0.9542857142857143,
+      "train_precision": 0.9649122807017544,
+      "train_recall": 0.9428571428571428,
+      "train_f1": 0.953757225433526,
+      "validation_images": 150,
+      "validation_loss": 0.02308030183116595,
+      "validation_accuracy": 1.0,
+      "validation_precision": 1.0,
+      "validation_recall": 1.0,
+      "validation_f1": 1.0,
+      "duration_seconds": 5.827999999979511
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# CPU wheels for torch and torchvision are available from the PyTorch index.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+streamlit==1.67.0
+opencv-python==5.1.0.95
+pandas==3.1.1
+scikit-learn==1.9.1
+Pillow==13.0.0
+numpy==2.5.4
+matplotlib==3.11.2
+
+# Тестирование
+pytest==9.2.0

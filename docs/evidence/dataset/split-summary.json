@@ -1,0 +1,122 @@
+{
+  "version": 2,
+  "mode": "fixed_sources",
+  "created_at": "2026-12-14T15:08:16+00:00",
+  "settings": {
+    "source_roles": {
+      "cif": "train",
+      "metu": "validation",
+      "concrete400": "test"
+    }
+  },
+  "settings_fingerprint": "e7a8b1c58d424c0ea6f115e30b420bd53c6225404b93a9f718ee42f9b5038ab0",
+  "dataset_fingerprint": "9653cd70a9ba52864df973249893b861e3295d236f865a5ff1f2c5b1615033ca",
+  "fingerprints": {
+    "membership": "4a38323ccd621d7027c020870572c146c94d82b930d9f0c7db9810978875e7bd",
+    "labels": "cc33a088d8b389b3aa24ddd6190dfc8783c646e9408831cfaa83d679a411794a",
+    "groups": "eccf024dd3beaa8d1bf4351dec27c94ebd084a39dc94441785eeec13af964bbf",
+    "originals": "c9351763370bc793e8abf483ba4601c05364087cc74b08b84d4bcd476923844f",
+    "processed": "ba868c85400a5f1576925ff06114f9ea292f40818b4a06f6110efd0e2a0801c1",
+    "preprocessing": "f8a86aab0853b673ad0c599e78c0b5251c4baf0f6748de60e94c6075d6a35bcf",
+    "source_provenance": "262eb226180d45e01c20660ec68720c9f65f9a9c54119ecb58f02b8e00880e75",
+    "source_families": "c833564975e852e5ec6b778e4cb930d1ad995352d3c4a4e24a4be75c129cd10a",
+    "visual_audit": "bcc330300b23c45888e14c84b921bb357d20b3a478f5f2d433f0715e99dfdc08"
+  },
+  "assignment_fingerprint": "c3a345e9e5230e932d2e01291caee760770af4e495847615046737eff17a1b1b",
+  "independence": {
+    "valid": true,
+    "image_ids": [],
+    "groups": [],
+    "raw_hashes": [],
+    "processed_hashes": [],
+    "filepaths": [],
+    "missing_classes": {},
+    "invalid_ids": [],
+    "unassigned_ids": []
+  },
+  "report_folder": "reports/split/20261214T150816Z-0e6f1b4ab07b43be8f1e0f6c91ad7f1d",
+  "source_checks": {
+    "sources": [],
+    "families": [],
+    "source_frames": [],
+    "rgb_hashes": [],
+    "visual_links": [],
+    "audit": {
+      "sha256": "bcc330300b23c45888e14c84b921bb357d20b3a478f5f2d433f0715e99dfdc08",
+      "reviewed": 1000,
+      "total": 1000,
+      "confirmed_pairs": 1,
+      "note": "Принятый аудит 7.1.6 для манифеста b542697b1c5903b79f7b7050bf49b901aea065f3a5d62e41d475679b66d87dfc. Проверены также сохранённые связи кадров. Подробности в tmp/stage-7.3/audit-evidence.json."
+    },
+    "source_families": {
+      "cif": "cif",
+      "metu": "metu",
+      "concrete400": "concrete400"
+    },
+    "raw_hashes": [],
+    "processed_hashes": [],
+    "groups": []
+  },
+  "readiness": {
+    "total": 1000,
+    "eligible": 1000,
+    "excluded": 0,
+    "groups": 12,
+    "without_group": 0,
+    "classes": {
+      "no_crack": 500,
+      "crack": 500
+    },
+    "class_groups": {
+      "no_crack": 12,
+      "crack": 12
+    }
+  },
+  "statistics": {
+    "train": {
+      "photos": 700,
+      "percent": 70.0,
+      "groups": 10,
+      "classes": {
+        "no_crack": 350,
+        "crack": 350
+      },
+      "class_percent": {
+        "no_crack": 50.0,
+        "crack": 50.0
+      }
+    },
+    "validation": {
+      "photos": 150,
+      "percent": 15.0,
+      "groups": 1,
+      "classes": {
+        "no_crack": 75,
+        "crack": 75
+      },
+      "class_percent": {
+        "no_crack": 50.0,
+        "crack": 50.0
+      }
+    },
+    "test": {
+      "photos": 150,
+      "percent": 15.0,
+      "groups": 1,
+      "classes": {
+        "no_crack": 75,
+        "crack": 75
+      },
+      "class_percent": {
+        "no_crack": 50.0,
+        "crack": 50.0
+      }
+    }
+  },
+  "difference_from_target_pp": {
+    "train": 0.0,
+    "validation": 0.0,
+    "test": 0.0
+  },
+  "warnings": []
+}

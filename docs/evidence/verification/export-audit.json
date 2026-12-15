@@ -1,0 +1,222 @@
+{
+  "path": "exports/20261215T103117Z-45898fb0e6f74cfc81504ec1aa6c5a37/ConcreteCrackDetection-20261215T103117Z-45898fb0e6f74cfc81504ec1aa6c5a37.zip",
+  "sidecar": "exports/20261215T103117Z-45898fb0e6f74cfc81504ec1aa6c5a37/ConcreteCrackDetection-20261215T103117Z-45898fb0e6f74cfc81504ec1aa6c5a37.zip.sha256",
+  "bytes": 309532547,
+  "mib": 295.19324016571045,
+  "sha256": "bf95695d90180f169c64bc8bc01d6dd0123e403642ee2a632b04c28f3ffb8c5f",
+  "options": {
+    "layout": "split",
+    "name": "ConcreteCrackDetection",
+    "originals": true,
+    "processed": true,
+    "reports": true
+  },
+  "files": 2013,
+  "images": 1000,
+  "support_files": [
+    "DATASET_CARD.md",
+    "README.md",
+    "checksums.sha256",
+    "dataset.csv",
+    "licenses/ATTRIBUTION.md",
+    "licenses/CC-BY-4.0.txt",
+    "licenses/CDLA-Permissive-2.0.txt",
+    "manifest.json",
+    "preprocessing.csv",
+    "provenance.csv",
+    "reports/preprocessing.json",
+    "reports/split.json",
+    "verify_export.py"
+  ],
+  "verify_output": "Проверено изображений: 1000, файлов: 2013.",
+  "verify_checked_crc": true,
+  "extracted": "tmp/stage-12/baseline-audit/extracted-zjx8jmno",
+  "metadata": {
+    "pandas_rows": {
+      "dataset.csv": 1000,
+      "preprocessing.csv": 1000,
+      "provenance.csv": 1000
+    },
+    "origin_fields": [
+      "file_name",
+      "class_name",
+      "source",
+      "source_url",
+      "license",
+      "acquisition_url",
+      "publication",
+      "source_version",
+      "source_image_id",
+      "group_id",
+      "grouping_evidence",
+      "source_filename",
+      "derivative_id",
+      "crop_xyxy",
+      "crop_coordinates_relative_to",
+      "upstream_tile_row",
+      "upstream_tile_col",
+      "input_file",
+      "input_sha256",
+      "annotation_file",
+      "annotation_sha256",
+      "sha256",
+      "proposed_split",
+      "comment",
+      "pixel_sha256",
+      "input_pixel_sha256",
+      "phash63",
+      "input_phash63"
+    ],
+    "transformed_origin_fields": {
+      "input_file": 190,
+      "annotation_file": 190
+    },
+    "accepted_origin_sha256": "b542697b1c5903b79f7b7050bf49b901aea065f3a5d62e41d475679b66d87dfc",
+    "source_metadata_files_checked": 1004,
+    "matching_bytes": {
+      "originals": 1000,
+      "processed": 1000
+    },
+    "original_formats": {
+      "PNG": 1000
+    },
+    "classes": {
+      "no_crack": 500,
+      "crack": 500
+    },
+    "splits": {
+      "train": 700,
+      "validation": 150,
+      "test": 150
+    },
+    "sources": {
+      "CiF": 700,
+      "METU": 150,
+      "Concrete400": 150
+    },
+    "split_classes": {
+      "test": {
+        "crack": 75,
+        "no_crack": 75
+      },
+      "train": {
+        "crack": 350,
+        "no_crack": 350
+      },
+      "validation": {
+        "crack": 75,
+        "no_crack": 75
+      }
+    },
+    "split_groups": {
+      "test": 1,
+      "train": 10,
+      "validation": 1
+    },
+    "groups": 12,
+    "absolute_local_paths": 0
+  },
+  "image_folder": {
+    "train": {
+      "loaded": 700,
+      "labels": {
+        "crack": 350,
+        "no_crack": 350
+      },
+      "class_to_idx": {
+        "crack": 0,
+        "no_crack": 1
+      },
+      "target_mapping": {
+        "0": 1,
+        "1": 0
+      }
+    },
+    "validation": {
+      "loaded": 150,
+      "labels": {
+        "crack": 75,
+        "no_crack": 75
+      },
+      "class_to_idx": {
+        "crack": 0,
+        "no_crack": 1
+      },
+      "target_mapping": {
+        "0": 1,
+        "1": 0
+      }
+    },
+    "test": {
+      "loaded": 150,
+      "labels": {
+        "crack": 75,
+        "no_crack": 75
+      },
+      "class_to_idx": {
+        "crack": 0,
+        "no_crack": 1
+      },
+      "target_mapping": {
+        "0": 1,
+        "1": 0
+      }
+    }
+  },
+  "licenses": [
+    {
+      "authors": "Nicola Farronato, Niccolò Avogaro, Thomas Frick, Mattia Rigotti, Rizwan Ullah Khan, Michele Magno, Konrad Schindler, Cristiano Malossi, Florian Scheidegger (2026)",
+      "evidence_url": "https://github.com/IBM/cracks-in-the-foundation-dataset#license",
+      "license": "CDLA-Permissive-2.0",
+      "license_url": "https://cdla.dev/permissive-2-0/",
+      "release": "758cdc9295456971027ee44553c2db013a60993b",
+      "release_url": "https://huggingface.co/datasets/ibm-research/cif-dataset/tree/758cdc9295456971027ee44553c2db013a60993b",
+      "source": "CiF",
+      "text": "licenses/CDLA-Permissive-2.0.txt",
+      "text_sha256": "4531a67d443284d93ffed0803df5b10634aff21c3d77e381f2d48af01d875868",
+      "title": "Cracks in the Foundation: A Civil Infrastructure Dataset to Challenge Vision Foundation Models"
+    },
+    {
+      "authors": "Le Hoai Nam, Nguyen Ngoc Lan, Vu Manh Trung, Nguyen Nam Son, Vu Quang Tuyen, Tran Ngoc Hoa (2026)",
+      "evidence_url": "https://www.sciencedirect.com/science/article/pii/S2352340926007936",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "release": "v1, Zenodo 21193945",
+      "release_url": "https://doi.org/10.5281/zenodo.21193945",
+      "source": "Concrete400",
+      "text": "licenses/CC-BY-4.0.txt",
+      "text_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "title": "Concrete400: A Multi-Task Pixel-Level Crack Dataset from Urban Infrastructure in Vietnam"
+    },
+    {
+      "authors": "Çağlar Fırat Özgenel (2019)",
+      "evidence_url": "https://data.mendeley.com/datasets/jwsn7tfbrp/1",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "release": "V1, Mendeley Data",
+      "release_url": "https://doi.org/10.17632/jwsn7tfbrp.1",
+      "source": "METU",
+      "text": "licenses/CC-BY-4.0.txt",
+      "text_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "title": "Concrete Crack Segmentation Dataset"
+    }
+  ],
+  "documents": {
+    "readme": "checked",
+    "dataset_card": "checked",
+    "python_examples_ast": 2
+  },
+  "limitations": {
+    "physical_objects": "unknown",
+    "groups_not_object_count": true,
+    "test_sources": [
+      "Concrete400"
+    ],
+    "test_groups": 1,
+    "test_images": 150,
+    "absence_of_all_visual_overlap_proven": false,
+    "task": "binary classification"
+  },
+  "streamlit_loaded": false,
+  "inference_run": false
+}

@@ -1,0 +1,93 @@
+# Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+
+# Temporary files and logs
+tmp/
+temp/
+tmp-*/
+backup/
+backups/
+snapshot-*/
+browser-profile/
+chrome-profile/
+playwright-profile/
+cookies.json
+signed-urls.*
+*.tmp
+*.log
+*.swp
+*~
+.workspace-restore.lock
+.workspace-restore-*/
+Thumbs.db
+Desktop.ini
+
+# Local settings and secrets
+.idea/
+.vscode/
+.vs/
+.codex/
+.agents/
+.aws/
+.env
+.env.*
+!.env.example
+!.env.template
+**/.streamlit/secrets.toml
+!.streamlit/config.toml
+credentials.json
+secrets.json
+.netrc
+.npmrc
+.pypirc
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+Cookies
+Login Data
+Local State
+Web Data
+
+# Raw and processed datasets
+/data/
+/datasets/
+/raw_data/
+/processed_data/
+/reports/
+/exports/
+*.zip
+*.zip.sha256
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.parquet
+
+# Local project records
+/AGENTS.md
+/PLAN.md
+/DEVELOPMENT_LOG.md
+
+# Trained model weights and checkpoints
+/weights/
+/checkpoints/
+/models/pretrained/
+/models/runs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.h5
+*.keras

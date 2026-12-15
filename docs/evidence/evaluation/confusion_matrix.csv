@@ -1,0 +1,5 @@
+actual,predicted,count,row_fraction
+no_crack,no_crack,75,1.0
+no_crack,crack,0,0.0
+crack,no_crack,1,0.013333333333333334
+crack,crack,74,0.9866666666666667

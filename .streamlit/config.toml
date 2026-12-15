@@ -1,0 +1,14 @@
+[server]
+address = "127.0.0.1"
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme.light]
+primaryColor = "#086B64"
+linkColor = "#086B64"
+
+[theme.dark]
+primaryColor = "#08776D"
+linkColor = "#74D6C8"
