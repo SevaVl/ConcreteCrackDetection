@@ -40,7 +40,10 @@ def _show_weights(root: Path, busy: bool) -> ImageNetStatus:
         except ModelError as error:
             st.error(str(error))
     if status.path is None:
-        st.warning(status.error)
+        if status.missing:
+            st.info(status.error)
+        else:
+            st.error(status.error)
         st.caption(f"Ожидаемый файл — `{status.expected.relative_to(root).as_posix()}`.")
     else:
         path = status.path.relative_to(root) if status.path.is_relative_to(root) else status.path

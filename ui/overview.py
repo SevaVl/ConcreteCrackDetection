@@ -144,7 +144,7 @@ def model_overview(dataset: Dataset, data: DataOverview) -> ModelOverview:
     try:
         if not any(folder.glob("*/summary.json")):
             return ModelOverview(note="Обученной модели пока нет.")
-        from src.evaluation import EvaluationError, saved_runs
+        from src.evaluation import CheckpointFilesMissing, EvaluationError, saved_runs
         from src.evaluation_artifacts import evaluation_history
         from src.predict import PredictionError, prediction_checkpoint
 
@@ -153,6 +153,8 @@ def model_overview(dataset: Dataset, data: DataOverview) -> ModelOverview:
             if not runs:
                 return ModelOverview(note="В завершённых экспериментах пока нет сохранённой модели.")
             checkpoint = prediction_checkpoint(dataset, runs[0])
+        except CheckpointFilesMissing as error:
+            return ModelOverview(note=str(error))
         except (EvaluationError, PredictionError, DatasetError, OSError, TypeError, ValueError) as error:
             return ModelOverview(error=str(error))
         for report in evaluation_history(dataset.root):

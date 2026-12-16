@@ -7,7 +7,7 @@ import streamlit as st
 
 import config
 from src.dataset import Dataset, DatasetError
-from src.evaluation import EvaluationError, saved_runs
+from src.evaluation import CheckpointFilesMissing, EvaluationError, saved_runs
 from src.model import ModelError, cuda_available
 from src.predict import (
     MAX_BATCH_MIB, MAX_FILE_MIB, MAX_FILES, MAX_PIXELS, MAX_SIDE,
@@ -50,6 +50,9 @@ def _model(catalog: Dataset):
             return None, device
         run_id = st.selectbox("Эксперимент обучения", options, key="prediction_model")
         checkpoint = prediction_checkpoint(catalog, run_id)
+    except CheckpointFilesMissing as error:
+        st.info(f"Распознавание сохранённой моделью недоступно. {error}")
+        return None, device
     except UI_ERRORS as error:
         st.error(str(error))
         return None, device

@@ -39,6 +39,7 @@ class ImageNetStatus:
     url: str
     sha256: str | None
     error: str = ""
+    missing: bool = False
 
 
 def imagenet_source() -> str:
@@ -73,7 +74,7 @@ def imagenet_status(directory: Path | None = None) -> ImageNetStatus:
     if directory == config.PRETRAINED_DIR:
         cache = Path(torch.hub.get_dir()) / "checkpoints"
         candidates.append(local_imagenet_weights(cache))
-    error = "Локальные веса ImageNet отсутствуют."
+    error = ""
     expected = candidates[0].expected
     for candidate in candidates:
         if candidate.found is None:
@@ -84,7 +85,10 @@ def imagenet_status(directory: Path | None = None) -> ImageNetStatus:
             error = f"Файл {candidate.found.name}: {problem}"
         else:
             return ImageNetStatus(expected, candidate.found, imagenet_source(), digest)
-    return ImageNetStatus(expected, None, imagenet_source(), None, error)
+    return ImageNetStatus(
+        expected, None, imagenet_source(), None,
+        error or "Локальные веса ImageNet отсутствуют.", missing=not error,
+    )
 
 
 def download_imagenet_weights(directory: Path | None = None) -> ImageNetStatus:

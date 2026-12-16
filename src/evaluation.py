@@ -37,6 +37,10 @@ class EvaluationError(Exception):
     """Оценка невозможна или завершилась с ошибкой."""
 
 
+class CheckpointFilesMissing(EvaluationError):
+    """Файлы контрольной точки отсутствуют, отчёты остаются доступны."""
+
+
 @dataclass(frozen=True)
 class Checkpoint:
     run_id: str
@@ -56,12 +60,16 @@ class TestSelection:
     groups: int
 
 
-def _read_json(path: Path) -> dict:
+def _read_json(path: Path, *, allow_missing: bool = False) -> dict | None:
     try:
         value = json.loads(path.read_bytes())
         if not isinstance(value, dict):
             raise ValueError
         return value
+    except FileNotFoundError as error:
+        if allow_missing:
+            return None
+        raise EvaluationError(f"Не удалось прочитать {path.name}.") from error
     except (OSError, ValueError) as error:
         raise EvaluationError(f"Не удалось прочитать {path.name}.") from error
 
@@ -103,15 +111,19 @@ def inspect_checkpoint(catalog: Dataset, run_id: str) -> Checkpoint:
     history = report.get("history")
     if not isinstance(history, list) or best.get("metrics") not in history:
         raise EvaluationError("Метрики лучшей эпохи отсутствуют в истории обучения.")
-    if run_id == config.BASELINE_TRAINING_RUN and best.get("weights_sha256") != config.BASELINE_MODEL_SHA256:
+    digest = best.get("weights_sha256")
+    if run_id == config.BASELINE_TRAINING_RUN and digest != config.BASELINE_MODEL_SHA256:
         raise EvaluationError("SHA‑256 базовой модели отличается от принятого на этапе 8.")
+    if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+        raise EvaluationError("Некорректная SHA‑256 весов в отчёте обучения.")
     expected = Path("models") / "runs" / run_id / f"epoch-{best['epoch']:04d}"
     weights = expected / "best_model.pth"
     metadata = expected / "model_metadata.json"
     if best.get("weights") != weights.as_posix() or best.get("metadata") != metadata.as_posix():
         raise EvaluationError("Некорректные пути к файлам контрольной точки.")
-    info = _read_json(catalog.storage_path(catalog.root / metadata))
-    if info != saved_config | {"run_id": run_id, "best": best}:
+    info = saved_config | {"run_id": run_id, "best": best}
+    stored_info = _read_json(catalog.storage_path(catalog.root / metadata), allow_missing=True)
+    if stored_info is not None and stored_info != info:
         raise EvaluationError("Метаданные контрольной точки не совпадают с отчётом обучения.")
     if info.get("architectural_name") != config.MODEL_ARCHITECTURE or info.get("class_to_index") != config.CLASS_TO_INDEX:
         raise EvaluationError("Архитектура или порядок классов модели несовместимы.")
@@ -134,10 +146,18 @@ def inspect_checkpoint(catalog: Dataset, run_id: str) -> Checkpoint:
     except (KeyError, TypeError, ValueError, OverflowError) as error:
         raise EvaluationError("Некорректные настройки обучения или метрики лучшей эпохи.") from error
     path = catalog.storage_path(catalog.root / weights)
-    if not path.is_file():
-        raise EvaluationError("Файл сохранённых весов отсутствует.")
-    if sha256_file(path) != best.get("weights_sha256"):
-        raise EvaluationError("SHA‑256 сохранённых весов не совпадает с отчётом обучения.")
+    missing = [metadata.name] if stored_info is None else []
+    try:
+        actual_digest = sha256_file(path)
+    except FileNotFoundError:
+        missing.append(weights.name)
+    except OSError as error:
+        raise EvaluationError(f"Не удалось прочитать {weights.name}.") from error
+    else:
+        if actual_digest != digest:
+            raise EvaluationError("SHA‑256 сохранённых весов не совпадает с отчётом обучения.")
+    if missing:
+        raise CheckpointFilesMissing(f"Контрольная точка недоступна. Отсутствуют файлы {', '.join(missing)}.")
     return Checkpoint(run_id, best, info, settings, path, validation)
 
 

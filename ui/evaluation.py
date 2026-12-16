@@ -10,7 +10,7 @@ import streamlit as st
 import config
 from src.dataset import Dataset, DatasetError
 from src.evaluation import (
-    EvaluationError, check_compatibility, inspect_checkpoint, inspect_test,
+    CheckpointFilesMissing, EvaluationError, check_compatibility, inspect_checkpoint, inspect_test,
     run_evaluation, saved_runs,
 )
 from src.evaluation_artifacts import PLOT_TITLES, evaluation_history, read_predictions
@@ -215,6 +215,8 @@ def show_evaluation(catalog: Dataset) -> None:
             if selection is not None:
                 check_compatibility(catalog, checkpoint, selection)
                 ready = True
+    except CheckpointFilesMissing as error:
+        st.info(str(error))
     except EVALUATION_ERRORS as error:
         st.error(str(error))
     st.subheader("Запуск оценки")

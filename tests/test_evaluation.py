@@ -95,6 +95,34 @@ def test_checkpoint_loads_strictly_without_pretrained_file(dataset, saved_model)
         evaluation.load_saved_model(checkpoint)
 
 
+@pytest.mark.parametrize(("changes", "message"), [
+    ({"metadata": None, "weights": None}, "model_metadata.json, best_model.pth"),
+    ({"metadata": None}, "model_metadata.json"),
+    ({"weights": None}, "best_model.pth"),
+])
+def test_missing_checkpoint_files_are_distinguished(dataset, saved_model, changes, message):
+    for role in changes:
+        (dataset.root / saved_model.summary["best"][role]).unlink()
+    with pytest.raises(evaluation.CheckpointFilesMissing, match=message):
+        evaluation.inspect_checkpoint(dataset, saved_model.run_id)
+
+
+@pytest.mark.parametrize(("changes", "message"), [
+    ({"metadata": b"{", "weights": None}, "Не удалось прочитать model_metadata"),
+    ({"metadata": None, "weights": b"corrupt"}, "SHA"),
+])
+def test_missing_checkpoint_file_does_not_hide_damage(dataset, saved_model, changes, message):
+    for role, content in changes.items():
+        path = dataset.root / saved_model.summary["best"][role]
+        if content is None:
+            path.unlink()
+        else:
+            path.write_bytes(content)
+    with pytest.raises(evaluation.EvaluationError, match=message) as result:
+        evaluation.inspect_checkpoint(dataset, saved_model.run_id)
+    assert not isinstance(result.value, evaluation.CheckpointFilesMissing)
+
+
 @pytest.mark.parametrize("key,value", [
     ("class_to_index", {"crack": 0, "no_crack": 1}),
     ("architectural_name", "other"), ("normalization", {}), ("preprocessing", {}),
@@ -236,3 +264,27 @@ def test_app_runs_only_on_confirmation_and_keeps_history(dataset, saved_model, m
     assert not fresh.exception and not fresh.error
     assert len(evaluation_history(dataset.root)) == 1
     assert any("Матрица ошибок" == heading.value for heading in fresh.subheader)
+
+    for role in ("metadata", "weights"):
+        (dataset.root / saved_model.summary["best"][role]).unlink()
+    restored = AppTest.from_file(str(config.PROJECT_ROOT / "app.py"), default_timeout=20).run()
+    assert not restored.exception and not restored.error
+    assert any("Контрольная точка недоступна" in item.value for item in restored.info)
+
+    navigate(restored, "Обучение модели")
+    assert not restored.exception and not restored.error
+    assert any("Локальные веса ImageNet отсутствуют" in item.value for item in restored.info)
+    assert any(item.label == "Просмотреть эксперимент" for item in restored.selectbox)
+
+    navigate(restored, "Оценка модели")
+    assert not restored.exception and not restored.error
+    assert any("Контрольная точка недоступна" in item.value for item in restored.info)
+    assert next(item for item in restored.button if item.label == "Запустить оценку").disabled
+    captions = [caption for element in restored.image for caption in element.captions]
+    assert {"Матрица ошибок", "ROC Curve", "Precision-Recall Curve", "Оригинал"} <= set(captions)
+    assert len(evaluation_history(dataset.root)) == 1
+
+    navigate(restored, "Распознавание трещин")
+    assert not restored.exception and not restored.error
+    assert any("Распознавание сохранённой моделью недоступно" in item.value for item in restored.info)
+    assert next(item for item in restored.button if item.label == "Распознать").disabled
